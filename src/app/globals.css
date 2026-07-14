@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #10131a;
+    --ink-raised: #171b24;
+    --line: #262b38;
+    --scan: #5fd4c8;
+    --amber: #e8a94c;
+    --text: #e7e9ee;
+    --text-dim: #8891a3;
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border;
+    background: var(--ink-raised);
+    border-color: var(--line);
+  }
+  .mono-score {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .scan-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--scan), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
